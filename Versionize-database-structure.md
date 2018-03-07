@@ -1,6 +1,8 @@
 All of schema files are under pkg/db/schema with the name which follows following convention
 
+```
 V${major version}_${minor version}_${version name}.sql
+```
 
 e.g.
 V1__Create_person_table.sql
