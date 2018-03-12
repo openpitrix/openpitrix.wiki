@@ -19,9 +19,7 @@ flyway migrate
 
 for other options, please refer to [reference](https://flywaydb.org/documentation/commandline/migrate)
 
-# update db schema
-
-special notes for updating db schema
+# Special notes for updating db schema
 
 To achieve zero downtime migration, following conditions should be followed by all of developers
 
