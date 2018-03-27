@@ -1,4 +1,4 @@
-Welcome to the openpitrix wiki!
+Welcome to the OpenPitrix wiki!
 
 ### talks
 
