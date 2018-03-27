@@ -1,6 +1,4 @@
-Welcome to the OpenPitrix wiki!
-
-[OpenPitrix Insight](https://github.com/openpitrix/openpitrix/wiki/OpenPitrix-Insight)
+### [OpenPitrix Insight](https://github.com/openpitrix/openpitrix/wiki/OpenPitrix-Insight)
 
 ### talks
 
