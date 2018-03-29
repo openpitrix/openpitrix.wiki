@@ -1,8 +1,8 @@
 # OpenPitrix Insight
 
-(You also reading this article of [Chinese Edition](./OpenPitrix-洞见)
-
 > OpenPitrix - an open-source system to manage applications on multiple clouds
+
+[中文版](./OpenPitrix-洞见)
 
 ### Background
 
