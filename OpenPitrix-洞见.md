@@ -14,7 +14,15 @@
 
 另外，有大量的用户想将传统遗留应用在毋须改变架构的情况下迁入到云计算平台中，而往往这些用户采用微服务架构，或者是 Serverless 架构的还是比较遥远的事情，所以，OpenPitrix 还有一项重要的任务，那就是帮助这些用户将他们的传统应用迁入到云计算平台中。
 
+在2017年3月27日，QingCloud 发布[AppCneter](https://appcenter.qingcloud.com/)，一款旨在为传统企业应用开发商和云用户之间架设友好桥梁的平台，该平台最大的亮点在于其可以让开发者以极低的学习成本就可以将传统的应用程序移植到 QingCloud 中运行，而不会损失任何云计算的特性，如敏捷性、伸缩性、稳定性、监控等。通常，一位开发者只需花上几个小时就可以理解整个工作流程，然后，再花一到两周的时间(这具体要取决于应用的复杂性)将应用移植到云平台中。平台上线之后一直颇受用户的青睐和夸赞，甚至有一些用户希望将之部署到他们内部的多云平台。为了满足用户的需求，QingCloud 将之扩展，即在多云的环境下管理多种类型的应用程序，并且采用开源的方法来进行项目的良性发展。
+
+俗语有云:"知易行难"，尽管 OpenPitrix 原始团队在云计算应用开发有着足够丰富的经验，并成功的开发出了稳定的商业化产品：AppCenter，要知道，等待在前方的依然有很多困难要克服。[OpenPitrix](https://github.com/openpitrix/openpitrix)从一开始就是以开源的方式来进行，所以在2017年的8月份在GitHub上创建了组织和项目，一直到2018年2月24日写下第一行功能代码，在此期间，团队的所有成员都在思考系统的每个关键点。所有的讨论细节，均可[公开访问](https://github.com/openpitrix/openpitrix/issues)。
+
+以上便是OpenPitrix项目的来龙去脉介绍。接下来会解释一些详细的功能和设计细节。
+
 ## 主要的功能
+
+OpenPitrix 所希望实现的功能包括以下内容：
 
 * 支持多个云平台，如AWS, Azure, Kubernetes, QingCloud, OpenStack, VMWare 等等
 * 云平台的支持是高度可扩展和插拔的
@@ -25,28 +33,204 @@
 
 ## 用户场景实例
 
-## 架构图
+OpenPitrix 典型的用户场景有：
 
+* 某企业是采用了多云的系统（包括混合云），要实现一站式的应用管理平台，从而实现应用的部署和管理。
+* 云官平台（CMP）可以将OpenPitrix视为其其中一个组件，以实现在多云环境下管理应用。
+* 实现 Kubernetes 下的应用管理系统。OpenPitrix 和 Helm 有着本质上的不同，但是 OpenPitrix 是封装了 Helm 来和 Kubernetes 交互的。因为在一些企业中，通常会按照应用的状态来分类，如开发、测试、预览、生产等；甚至有些组织还会按照部门来归类，而这是Helm没有实现的。
+
+## 架构概览
+
+OpenPitrix 设计的最根本的思想就是解耦应用和运行时环境（此处使用运行时环境代替云平台，下同），如下图所示。应用程序要运行在哪里，可以通过匹配运行时环境的标签来选择运行时环境，且可以通过仓库的选择器来决定应用来自何方。所以，当某个最终用户从商店里选择了某个具体的应用，然后尝试部署它，系统会自动匹配到应用的运行时环境，此处的定义由仓库的标签决定。如果有多个运行时环境可以运行此应用的话，则系统会弹出相应的对话框来让用户自行选择，更多设计细节请移步[OpenPitrix 设计文档](https://github.com/openpitrix/openpitrix/tree/master/docs/design)。
 
 ![](https://raw.githubusercontent.com/openpitrix/openpitrix/master/docs/images/arch.png)
 
 ## 应用程序仓库子系统
 
+仓库子系统分为三大组件：仓库管理、仓库索引、内网访问仓库存储，见上面架构概览图。其中仓库管理包括仓库服务和其后端的数据库，架构图如下所示。用户可以配置仓库的信息：URL、凭证、是否可见等，通常是系统运维人员或开发者为平台创建仓库。仓库索引的守护进程会周期性的扫描新增的仓库、现有仓库的任何更新、并将回购信息填充到作为应用程序管理器/服务的后端存储的应用程序数据库中。用技术的术语来讲，仓库的存储是独立于特定的OpenPitrix平台的，所以，任意的主流的存储都可以让基于OpenPitrix的平台来支持，而这不就是共享应用的理想手段吗？更多设计详情请移步[OpenPitrix 仓库子系统设计](https://github.com/openpitrix/openpitrix/issues/96)。
+
 ![](https://user-images.githubusercontent.com/4156721/37906252-059bb3e8-3134-11e8-94a6-205ff5238f0f.png)
+
+> 由仓库组织的应用，基于 OpenPitrix 的商店可以将之视为商品来售卖。
 
 ## 如何将传统的应用迁移到多云的环境
 
+首先要和大家申明的是，OpenPitrix 不会去特别去区分多云和混合云之间的差别。在本文中，在没有特别提示的情况下，多云意味着多个云环境，无论它们是公共云还是私有云，还是来自不同的供应商。
+
 ### 规范
 
+很显然，我们将借助QingCloud AppCenter的大量经验来了解如何对包括规范在内的应用程序进行“云化”。为了简单起见，我们在这里展示了一个不完整的ZooKeeper云化规范版本，如下所示。（完成版本请移步[AppCeneter示例](https://github.com/QingCloudAppcenter/Zookeeper/tree/master/3.4.9)），该规范是很清晰明了的，文件 ```cluster.json.mustache``` 定义了Zookeeper集群信息，如名称、描述、多少节点（节点又包括cpu数量、内存、存储、镜像、生命周期等），大括号中的变量来自最终用户从UI输入的文件，这些文件是由文件```config.json```定义的。那么 ZooKeeper 应用开发者会将这两个文件以包的形式上传到 OpenPitrix 平台，而最终用户仅需要做的就是选择应用、输入必须的信息、点击部署按钮即可。上传的包包含这两个文件，和扩展后的语言文件，一如为虚拟机实例所使用的根据镜像生成的模板，这里可以将包理解为应用程序的模板，只是它相比镜像更为的复杂罢了，因为它可能包括多个镜像，而且要定义应用程序集群的整个生命周期。更进一步，它还要支持自定义的监控、健康监测、等等更多的功能。正如我们所看到的，开发者将传统应用移植到云平台中根本毋须任何的编码。
+
+<details><summary>cluster.json.mustache for ZooKeeper</summary>
+
+```
+{
+    "name": {{cluster.name}},
+    "description": {{cluster.description}},
+    "subnet": {{cluster.subnet}},
+    "nodes": [{
+        "container": {
+            "type": "kvm",
+            "zone": "pek3a",
+            "image": "img-svm7yple"
+        },
+        "count": {{cluster.zk_node.count}},
+        "cpu": {{cluster.zk_node.cpu}},
+        "memory": {{cluster.zk_node.memory}},
+        "volume": {
+            "size": {{cluster.zk_node.volume_size}}
+        },
+        "services": {
+            "start": {
+                "cmd": "/opt/zookeeper/bin/zkServer.sh start;/opt/zookeeper/bin/rest.sh start"
+            },
+            "stop": {
+                "cmd": "/opt/zookeeper/bin/rest.sh stop;/opt/zookeeper/bin/zkServer.sh stop"
+            }
+        }
+    }]
+}
+```
+</details>
+
+<details><summary>config.json for ZooKeeper</summary>
+
+```
+{
+    "type": "array",
+    "properties": [{
+        "key": "cluster",
+        "description": "ZooKeeper release 3.4.9 cluster properties",
+        "type": "array",
+        "properties": [{
+            "key": "name",
+            "label": "Name",
+            "description": "The name of the ZooKeeper service",
+            "type": "string",
+            "default": "ZooKeeper",
+            "required": "no"
+        }, {
+            "key": "description",
+            "label": "Description",
+            "description": "The description of the ZooKeeper service",
+            "type": "string",
+            "default": "",
+            "required": "no"
+        }, {
+            "key": "subnet",
+            "label": "Subnet",
+            "description": "Choose a subnet to join",
+            "type": "string",
+            "default": "",
+            "required": "yes"
+        }, {
+            "key": "zk_node",
+            "label": "ZooKeeper Node",
+            "description": "role-based node properties",
+            "type": "array",
+            "properties": [{
+                "key": "cpu",
+                "label": "CPU",
+                "description": "CPUs of each node",
+                "type": "integer",
+                "default": 1,
+                "range": [
+                    1,
+                    2,
+                    4,
+                    8
+                ],
+                "required": "yes"
+            }, {
+                "key": "memory",
+                "label": "Memory",
+                "description": "memory of each node (in MiB)",
+                "type": "integer",
+                "default": 2048,
+                "range": [
+                    1024,
+                    2048,
+                    4096,
+                    8192,
+                    16384,
+                    32768
+                ],
+                "required": "yes"
+            }, {
+                "key": "count",
+                "label": "Node Count",
+                "description": "Number of nodes for the cluster to create",
+                "type": "integer",
+                "default": 3,
+                "range": [
+                    1,
+                    3,
+                    5,
+                    7,
+                    9
+                ],
+                "required": "yes"
+            }, {
+                "key": "volume_size",
+                "label": "Volume Size",
+                "description": "The volume size for each node",
+                "type": "integer",
+                "default": 10,
+                "required": "yes"
+            }]
+        }]
+    }]
+}
+```
+</details>
+
 ### 架构
+
+系统中最具挑战性的工作就是如何将上述的单一的传统应用软件包部署到多个云平台中，而且要知道传统的应用均是基于虚拟机的。OpenPitrix 设计团队经过了激烈的[讨论](https://github.com/openpitrix/openpitrix/issues/111)，最后总结出如下几个原则来：
+
+* OpenPitrix 自身是可以部署到任何地方的。因此，该平台必须支持最终用户同时将应用程序部署到公共云和私有云中，这意味着OpenPitrix能够通过公共互联网部署应用程序。
+* 针对每个 IaaS 平台供应商的架构是一致的。
+* 最终用户部署应用程序毋须任何麻烦的配置，这意味着对于最终用户而言，一切都是透明的，例如元数据服务初始化。
+
+经过几轮讨论后，我们提出了以下解决方案。首先，让我们澄清一下架构中出现的一些术语。
+
+* **Drone**：该组件由agent和[confd](https://github.com/openpitrix/libconfd)所构成，Confd是自动配置app实例的守护进程，agent负责来自 Frontgate 的通信，例如来自最终用户发来的指令。agent也会负责根据应用的状态启动和停止confd，Drone 会预先安装到应用程序所在的镜像中。
+* **Frontgate**：该组件包含proxy和etcd，Etcd是后端的存储，存储集群的信息包括集群名称、描述、多少节点、由最终用户发来的指令、等等。Proxy 会连接Pilot和Drone的agent，如果虚拟机是运行在VPC中的话，Pilot就会无法和Drone直接进行通信，所以需要在它们二者之间设置一个proxy，Frontgate会在用户的每一个VPC当中存在，但是一个VPC内的集群共享一个Frontgate就好了，当最终用户第一次部署应用程序时，Frontgate会自动安装在系统中。 Frontgate对最终用户是不可见的。
+* **Pilot**：接受来自集群服务的指令和信息的组件，如创建集群等。并可以传递指令给Frontgate，它还接收来自Frontgate的信息。
+
+毫无疑问，工作流程很复杂。我们以部署一个应用程序为例，来进行说明，具体的步骤如下：
+
+1. 最终用户发送一个请求到 API 网关，API 网管会将之转发给相应的服务，如集群服务。
+2. 集群服务受到请求之后，将之放到job队列，job控制器会将之检出，让后塞入task信息，并将之放到task队列。
+3. Task控制器将此Task从队列中提出，然后去调用特定的云平台 API，从而为集群创建资源。
+4. 集群服务同样会给Pilot发送集群的元数据。
+5. Pilot 转发信息给 Frontgate，然后 Frontgate会到后端的Etcd注册相应的信息。
+6. 应用程序镜像内部的Drone的Confd会监测etcd的更新，然后来配置应用。
+7. 最后，Drone中的agent为最终用户启动相应的应用。
+
+整个流程，如下图所示：
 
 ![](https://user-images.githubusercontent.com/5917832/36823467-41578c6e-1d38-11e8-945a-e58986d63edd.png)
 
 ### 应用程序镜像
 
+正如上面所阐述的，传统应用通常是部署到虚拟机中的，而微服务应用往往是进行容器化的。如果我们使用虚拟机来支持传统应用部署到多云环境中的话，会遇到非常大的挑战。这意味着应用的开发者或供应商在每一个环境中都需要上传或创建镜像，而这在现实中往往很难行的通，尤其是公有云供应商提供多个region和区域的情况。鉴于此种情况，我们选择了在虚拟机中运行容器的方式来解决此问题，可以建立集中的容器镜像仓库，需要运行时直接拉到云平台中的虚拟机中即可。此种方式也有弊端，那就是在网络不好的地方，拉容器镜像就是一个大的问题，如果下载容器镜像的时间过长，对于用户的体验和耐心都是极大的挑战。要解决此问题，则需要在每个云环境部署缓存和mirror是非常好的选择。第二个问题是开发人员需要知道Docker，这似乎不是一个大问题，因为在我看来，掌握Docker是当今开发人员的基本技能。
+
+这就是说，我们需要支持直接在VM中安装应用程序软件，并将VM分配到每个云环境，原因如下。
+
+* 有一些应用需要特定的 Linux 内核版本
+* 开发者没有掌握Docker技术，或者说，将传统应用移植到云环境中使用Docker带来的额外的学习成本
+* 最终用户没有意愿去创建一个诸如Kubernetes这样的容器编排集群，或者说应用本身没有必要容器化，或者是不需要Kubernetes环境。
+
+> 在第一个版本中，是在虚拟机中使用 Docker来解决应用程序镜像的分发问题，在下个版本中，将支持直接在VM中安装应用程序软件。
+
 ## 如何支持多种类型的应用
 
+正如我们开始所说的，OpenPitrix 是支持多种的类型的应用程序的。以上我们解释了传统应用程序的支持，接下来我们就解释 OpenPitrix 如何支持日益流行的基于互联网规模的应用程序：微服务和 Serverless，以及如何扩展框架以支持我们目前还不知道的未来应用程序类型。对于OpenPitrix的第一个版本，没有打算要支持 Serverless，我们以为 Serverless 应用尚不具备标准，而且也没有看清楚谁将赢得最后的胜利。市场上没有与其他主要供应商兼容的产品或服务。那么这样的局面就是家家都是标准的制定者，所以，OpenPitrix团队决定先将其放一放，观察几年再做决定。
 
+另外，在容器的编排方面，开源项目 Kubernetes 已经赢得了胜利，因此，OpenPitrix 会支持Kubernetes。[Helm](https://github.com/kubernetes/helm) 是一个非常不错的 Kubernetes 包管理器，在第一版OpenPitrix中，我们使用 Helm 作为Kubernetes应用程序的部署工具。在下一版，或许会直接采用 Kubernetes 的负载格式。
+
+如下图所示，我们会将 Helm 的客户端打包到 openpitrix 中，另外Helm的服务端组件 Tiller 也会作为OpenPitrix的组件，这样作为OpenPitrix的最终用户，根本就不需要学习任何关于Helm的内容，就可以将应用部署到Kubernetes中，然而，在撰写本文时，Helm 服务对于 Kubernetes 集群的管理还尚待改善，如issue [1586](https://github.com/kubernetes/helm/issues/1586)和[1918](https://github.com/kubernetes/helm/issues/1918)还处于打开状态，因此，在问题解决之前，我们会要求用户将Tiller安装到每个Kubernetes群集中。当最终用户配置Kubernetes集群时，系统将自动配置并测试OpenPitrix和Kubernetes集群之间的连接。然后，用户就可以将Kubernetes应用程序部署到任意集群中了。
 
 ![](https://user-images.githubusercontent.com/4156721/37906296-33be634c-3134-11e8-8c41-d60efa07f8fd.png)
 ## 总结
