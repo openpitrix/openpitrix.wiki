@@ -202,7 +202,7 @@ It is no doubt the working flow is complicated. Let's take deploying an applicat
 6. Confd of the Drone inside the application virtual machine watches the updates of the Etcd and configures the application.
 7. Finally the agent of the Drone starts the application for end user to use the application. 
 
-![vm-based Arichitecture](https://user-images.githubusercontent.com/5917832/36823467-41578c6e-1d38-11e8-945a-e58986d63edd.png)
+![vm-based Arichitecture](https://user-images.githubusercontent.com/4156721/38134552-2fbb8ea4-3446-11e8-90b5-a5f5c0e2d249.png)
 
 #### Application image 
 
@@ -221,7 +221,7 @@ As we said, OpenPitrix must support a variety of application types. When a user 
 
 As the following picture shown, we will pack Helm client into OpenPitrix. The server called Tiller should be packed as part of OpenPitrix as well so that end user does not do anything more for deploying an application into Kubernetes. However, at the time of writing, Helm server has bug to manage multiple Kubernetes clusters. There are issues [1586](https://github.com/kubernetes/helm/issues/1586) and [1918](https://github.com/kubernetes/helm/issues/1918) opened for this problem. Thus, before the problem is solved, we will request user to install Tiller into each Kubernetes cluster. When end user configures the Kubernetes clusters, the system will auto configure and test the connectivity between OpenPitrix and Kubernetes clusters. After that, end user is able to deploy Kubernetes application into any cluster of them.
 
-![k8s application arch](https://user-images.githubusercontent.com/4156721/37906296-33be634c-3134-11e8-8c41-d60efa07f8fd.png)
+![k8s application arch](https://user-images.githubusercontent.com/4156721/38134601-59095318-3446-11e8-9774-7177a8297f15.png)
 
 ### Summary
 
