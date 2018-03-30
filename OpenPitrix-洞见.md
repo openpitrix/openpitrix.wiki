@@ -37,7 +37,7 @@ OpenPitrix 典型的用户场景有：
 
 ## 架构概览
 
-OpenPitrix 设计的最根本的思想就是解耦应用和应用运行时环境（此处使用运行时环境代替云平台，下同），如下图所示。应用程序能够运行在哪里，是通过匹配应用所在仓库的选择器 (selector) 和运行时环境的标签 (label)，即当某个最终用户从商店里选择了某个具体的应用，然后尝试部署它时，系统会自动选择运行时环境。如果有多个运行时环境可以运行此应用的话，则系统会弹出相应的对话框来让用户自行选择，更多设计细节请参考 [OpenPitrix 设计文档](https://github.com/openpitrix/openpitrix/tree/master/docs/design)。
+OpenPitrix 设计的最根本的思想就是解耦应用和应用运行时环境（此处使用运行时环境代替云平台，下同），如下图所示。应用程序能够运行在哪个环境，除了需要匹配 provider 信息之外，还需要匹配应用所在仓库的选择器 (selector) 和运行时环境的标签 (label)，即当某个最终用户从商店里选择了某个具体的应用，然后尝试部署它时，系统会自动选择运行时环境。如果有多个运行时环境可以运行此应用的话，则系统会弹出相应的对话框来让用户自行选择，更多设计细节请参考 [OpenPitrix 设计文档](https://github.com/openpitrix/openpitrix/tree/master/docs/design)。
 
 ![](https://raw.githubusercontent.com/openpitrix/openpitrix/master/docs/images/arch.png)
 
