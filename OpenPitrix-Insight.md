@@ -35,7 +35,7 @@ Typically there are several use cases for OpenPitrix.
 
 ### High-level architecture
 
-The basic idea is to decouple applications and runtime environment (We call runtime environment instead of cloud here) as shown below. The runtime environment an application can run is by matching the labels of runtime environment and the selectors of the repository where the application is from. So when an end user selects an application from the store and tries to deploy it, the system will find the matching runtime environment the application can run which is defined by its repo labels. If there are more than one environment it can run, then pop up a list for the user to choose from to deploy the application. Please read the detailed design [here](https://github.com/openpitrix/openpitrix/tree/master/docs/design).
+The basic idea is to decouple applications and runtime (We call runtime instead of cloud here) as shown below. The runtime an application can run on is by matching the labels of runtime and the selectors of the repository where the application is from besides the provider. So when an end user selects an application from the store and tries to deploy it, the system will find the matching runtime environment the application can run which is defined by its repo labels. If there are more than one environment it can run, then pop up a list for the user to choose from to deploy the application. Please read the detailed design [here](https://github.com/openpitrix/openpitrix/tree/master/docs/design).
 
 <img src="https://raw.githubusercontent.com/openpitrix/openpitrix/master/docs/images/arch.png" alt="Arichitecture" style="width:500px;"/>
 
