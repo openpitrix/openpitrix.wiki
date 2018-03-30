@@ -39,13 +39,13 @@ OpenPitrix 典型的用户场景有：
 
 OpenPitrix 设计的最根本的思想就是解耦应用和应用运行时环境（此处使用运行时环境代替云平台，下同），如下图所示。应用程序能够运行在哪个环境，除了需要匹配 provider 信息之外，还需要匹配应用所在仓库的选择器 (selector) 和运行时环境的标签 (label)，即当某个最终用户从商店里选择了某个具体的应用，然后尝试部署它时，系统会自动选择运行时环境。如果有多个运行时环境可以运行此应用的话，则系统会弹出相应的对话框来让用户自行选择，更多设计细节请参考 [OpenPitrix 设计文档](https://github.com/openpitrix/openpitrix/tree/master/docs/design)。
 
-![](https://raw.githubusercontent.com/openpitrix/openpitrix/master/docs/images/arch.png)
+![系统架构](https://raw.githubusercontent.com/openpitrix/openpitrix/master/docs/images/arch.png)
 
 ## 应用程序仓库子系统
 
 如上面架构概览图所示，仓库子系统分为三大组件：仓库管理 (Repo Manager)、仓库索引 (Repo Indexer)、仓库存储 (App Repo)；其中仓库管理包括仓库服务 (Repo Service) 和其后端的数据库 (Repo DB)，架构图如下所示。用户创建应用仓库时需配置的信息如：URL、凭证、是否可见等，通常是系统管理人员或开发者为平台创建仓库。仓库索引的守护进程会周期性地扫描新增的仓库、现有仓库的任何更新，并将信息更新到应用管理服务的数据库中。我们可以看出，仓库的存储是独立于特定的 OpenPitrix 平台的，所以，仓库存储的应用可以共享给任何基于 OpenPitrix 的应用管理平台使用。更多设计详情请参考 [OpenPitrix 仓库子系统设计](https://github.com/openpitrix/openpitrix/issues/96)。
 
-![](https://user-images.githubusercontent.com/4156721/37906252-059bb3e8-3134-11e8-94a6-205ff5238f0f.png)
+![应用仓库架构](https://user-images.githubusercontent.com/4156721/37906252-059bb3e8-3134-11e8-94a6-205ff5238f0f.png)
 
 > 由仓库组织的应用，都可以作为独立资产由基于 OpenPitrix 的商店来售卖。
 
@@ -206,7 +206,7 @@ OpenPitrix 设计的最根本的思想就是解耦应用和应用运行时环境
 
 整个流程，如下图所示：
 
-![](https://user-images.githubusercontent.com/5917832/36823467-41578c6e-1d38-11e8-945a-e58986d63edd.png)
+![vm-based 架构](https://user-images.githubusercontent.com/5917832/36823467-41578c6e-1d38-11e8-945a-e58986d63edd.png)
 
 ### 应用程序镜像
 
@@ -228,7 +228,7 @@ OpenPitrix 设计的最根本的思想就是解耦应用和应用运行时环境
 
 如下图所示，我们将 Helm 的客户端打包到 OpenPitrix 中，另外 Helm 的服务端组件 Tiller 也会作为 OpenPitrix 的组件，这样作为 OpenPitrix 的最终用户，根本就不需要学习任何关于 Helm 的内容，就可以将应用部署到 Kubernetes 中，然而，在撰写本文时，Helm 服务对于 Kubernetes 多集群的管理还尚待改善，详情见 issues [1586](https://github.com/kubernetes/helm/issues/1586)和[1918](https://github.com/kubernetes/helm/issues/1918)，因此，在问题解决之前，我们会要求用户将 Tiller 安装到每个 Kubernetes 群集中。当最终用户配置 Kubernetes 集群时，系统将自动配置并测试 OpenPitrix 和 Kubernetes 集群之间的连通性。然后，用户就可以将 Kubernetes 应用程序部署到任意集群中了。
 
-![](https://user-images.githubusercontent.com/4156721/37906296-33be634c-3134-11e8-8c41-d60efa07f8fd.png)
+![k8s 应用架构](https://user-images.githubusercontent.com/4156721/37906296-33be634c-3134-11e8-8c41-d60efa07f8fd.png)
 
 ## 总结
 
