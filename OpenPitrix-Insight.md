@@ -37,13 +37,13 @@ Typically there are several use cases for OpenPitrix.
 
 The basic idea is to decouple applications and runtime (We call runtime instead of cloud here) as shown below. The runtime an application can run on is by matching the labels of runtime and the selectors of the repository where the application is from besides the provider. So when an end user selects an application from the store and tries to deploy it, the system will find the matching runtime environment the application can run which is defined by its repo labels. If there are more than one environment it can run, then pop up a list for the user to choose from to deploy the application. Please read the detailed design [here](https://github.com/openpitrix/openpitrix/tree/master/docs/design).
 
-<img src="https://raw.githubusercontent.com/openpitrix/openpitrix/master/docs/images/arch.png" alt="Arichitecture" style="width:700px;"/>
+![architecture](https://raw.githubusercontent.com/openpitrix/openpitrix/master/docs/images/arch.png)
 
 ### Application repo subsystem
 
 The repo subsystem includes repo mananger, repo indexer and internet-accessible repo storages as shown in high-level architecture, where repo manager includes repo service and its backend database as shown below. User can configure the repo info for an OpenPitrix-based store including URL, credential, visibility etc. Usually system operator or developer can create repos for the platform. The deamon repo indexer periodically scans new added repo or any updates within existing repo and populates repo info into app database that is the backend store of app manager/service. Technically speaking, repo storage is independent of a specific OpenPitrix platform. So any repo storage can be hooked into an OpenPitrix-based platform which is ideal for sharing applications. Please go to the [issue](https://github.com/openpitrix/openpitrix/issues/96) for more information.
 
-<img src="https://user-images.githubusercontent.com/4156721/37906252-059bb3e8-3134-11e8-94a6-205ff5238f0f.png" alt="Arichitecture" style="width:700px;"/>
+![repo arch](https://user-images.githubusercontent.com/4156721/37906252-059bb3e8-3134-11e8-94a6-205ff5238f0f.png)
 
 >Applications organized by repo can be an asset to sell on any store powered by OpenPitrix.
 
@@ -202,8 +202,7 @@ It is no doubt the working flow is complicated. Let's take deploying an applicat
 6. Confd of the Drone inside the application virtual machine watches the updates of the Etcd and configures the application.
 7. Finally the agent of the Drone starts the application for end user to use the application. 
 
-<img src="https://user-images.githubusercontent.com/5917832/36823467-41578c6e-1d38-11e8-945a-e58986d63edd.png" alt="VM-based Arichitecture" style="width:900px;"/>
-
+![vm-based Arichitecture](https://user-images.githubusercontent.com/5917832/36823467-41578c6e-1d38-11e8-945a-e58986d63edd.png)
 
 #### Application image 
 
@@ -222,7 +221,7 @@ As we said, OpenPitrix must support a variety of application types. When a user 
 
 As the following picture shown, we will pack Helm client into OpenPitrix. The server called Tiller should be packed as part of OpenPitrix as well so that end user does not do anything more for deploying an application into Kubernetes. However, at the time of writing, Helm server has bug to manage multiple Kubernetes clusters. There are issues [1586](https://github.com/kubernetes/helm/issues/1586) and [1918](https://github.com/kubernetes/helm/issues/1918) opened for this problem. Thus, before the problem is solved, we will request user to install Tiller into each Kubernetes cluster. When end user configures the Kubernetes clusters, the system will auto configure and test the connectivity between OpenPitrix and Kubernetes clusters. After that, end user is able to deploy Kubernetes application into any cluster of them.
 
-<img src="https://user-images.githubusercontent.com/4156721/37906296-33be634c-3134-11e8-8c41-d60efa07f8fd.png" alt="k8s application archÁ" style="width:600px;"/>
+![k8s application arch](https://user-images.githubusercontent.com/4156721/37906296-33be634c-3134-11e8-8c41-d60efa07f8fd.png)
 
 ### Summary
 
