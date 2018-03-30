@@ -43,7 +43,7 @@ The basic idea is to decouple applications and runtime (We call runtime instead 
 
 The repo subsystem includes repo mananger, repo indexer and internet-accessible repo storages as shown in high-level architecture, where repo manager includes repo service and its backend database as shown below. User can configure the repo info for an OpenPitrix-based store including URL, credential, visibility etc. Usually system operator or developer can create repos for the platform. The deamon repo indexer periodically scans new added repo or any updates within existing repo and populates repo info into app database that is the backend store of app manager/service. Technically speaking, repo storage is independent of a specific OpenPitrix platform. So any repo storage can be hooked into an OpenPitrix-based platform which is ideal for sharing applications. Please go to the [issue](https://github.com/openpitrix/openpitrix/issues/96) for more information.
 
-![repo arch](https://user-images.githubusercontent.com/4156721/37906252-059bb3e8-3134-11e8-94a6-205ff5238f0f.png)
+![repo arch](https://user-images.githubusercontent.com/4156721/38145007-d6abf540-3479-11e8-834f-9caae92a71ff.png)
 
 >Applications organized by repo can be an asset to sell on any store powered by OpenPitrix.
 
@@ -221,7 +221,7 @@ As we said, OpenPitrix must support a variety of application types. When a user 
 
 As the following picture shown, we will pack Helm client into OpenPitrix. The server called Tiller should be packed as part of OpenPitrix as well so that end user does not do anything more for deploying an application into Kubernetes. However, at the time of writing, Helm server has bug to manage multiple Kubernetes clusters. There are issues [1586](https://github.com/kubernetes/helm/issues/1586) and [1918](https://github.com/kubernetes/helm/issues/1918) opened for this problem. Thus, before the problem is solved, we will request user to install Tiller into each Kubernetes cluster. When end user configures the Kubernetes clusters, the system will auto configure and test the connectivity between OpenPitrix and Kubernetes clusters. After that, end user is able to deploy Kubernetes application into any cluster of them.
 
-![k8s application arch](https://user-images.githubusercontent.com/4156721/38134601-59095318-3446-11e8-9774-7177a8297f15.png)
+![k8s application arch](https://user-images.githubusercontent.com/4156721/38145101-4b53de6c-347a-11e8-8ec8-7532e946318b.png)
 
 ### Summary
 
