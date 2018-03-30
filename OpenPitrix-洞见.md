@@ -1,18 +1,18 @@
-# OpenPitrix
+# OpenPitrix 洞见
 
-> OpenPitrix 是一款开源的多云下的应用程序管理系统。
+> OpenPitrix 是一款开源多云应用程序管理系统
+
+[English Edition](https://github.com/openpitrix/openpitrix/wiki/OpenPitrix-Insight)
 
 ## 背景
 
-云计算在今天已经被绝大多数的企业所采用，具知名混合云厂商[RightScale最近的调查](https://www.rightscale.com/blog/cloud-industry-insights/cloud-computing-trends-2018-state-cloud-survey)显示，在不久的将来，会有越来越多的厂商采用多云管理。客户有太多的理由来选择多云管理了，其中最大的原因莫过于采用单一的供应商，会导致被锁定。
+云计算在今天已经被绝大多数的企业所采用，具知名混合云厂商 [RightScale 最近的调查](https://www.rightscale.com/blog/cloud-industry-insights/cloud-computing-trends-2018-state-cloud-survey)显示，在不久的将来，会有越来越多的厂商采用多云管理。客户有太多的理由来选择多云管理了，其中最大的原因莫过于采用单一的供应商，会导致被锁定。
 
-因此，如何管理多云环境，并在多云的环境下进行自动化，正在成为众多企业的刚需，而在这其中，应用程序的管理显得尤为的重要。进一步讲，颇具挑战的是创建一个一站式的软件仓库，来管理不同类型的应用程序，其中包括传统的应用（或者称之为单体应用）、微服务应用、已经近来发展迅猛的Serverless 应用等，OpenPitrix 就是为了解决这些问题而生的。以一句话来描述OpenPitrix：
+因此，如何管理多云环境，并在多云的环境下进行自动化，正成为众多企业的刚需，而在这其中，应用程序的管理显得尤为的重要。进一步讲，颇具挑战的是创建一个一站式的应用管理平台，来管理不同类型的应用程序，其中包括传统的应用（或者称之为单体应用）、微服务应用、以及近来发展迅猛的 Serverless 应用等，OpenPitrix 就是为了解决这些问题而生的。用一句话来描述 OpenPitrix：
 
-> OpenPitrix 是一款开源项目，用来打包、部署和管理不同类型的应用，诸如传统应用、微服务应用、以及 Serverless 应用，而且还是在多云的环境下完成，其中包括AWS, Azure, Kubernetes, QingCloud, OpenStack, VMWare 等等
+> OpenPitrix 是一款开源项目，用来打包、部署和管理不同类型的应用，诸如传统应用、微服务应用、以及 Serverless 应用，而且还是在多云的环境下完成，其中包括 AWS, Azure, Kubernetes, QingCloud, OpenStack, VMWare 等等
 
-微服务，即众所周知的微服务架构，这是程序设计的必然趋势，企业创建新的应用时选择的主要方式。 另外，开源项目Kubernetes已经成为事实上的[编排平台的领导者](https://www.cncf.io/blog/2017/06/28/survey-shows-kubernetes-leading-orchestration-platform/)，其在自动化部署、扩展性、以及管理容器化的应用有着独特的优势。
-
-另外，有大量的用户想将传统遗留应用在毋须改变架构的情况下迁入到云计算平台中，而往往这些用户采用微服务架构，或者是 Serverless 架构的还是比较遥远的事情，所以，OpenPitrix 还有一项重要的任务，那就是帮助这些用户将他们的传统应用迁入到云计算平台中。
+微服务，即众所周知的微服务架构，这是程序设计的必然趋势，企业创建新的应用时选择的主要方式。另外，开源项目 Kubernetes 已经成为事实上的[编排平台的领导者](https://www.cncf.io/blog/2017/06/28/survey-shows-kubernetes-leading-orchestration-platform/)，其在自动化部署、扩展性、以及管理容器化的应用有着独特的优势。但是，仍然有大量的传统遗留应用用户想在毋须改变其架构的情况下迁入到云平台中，而且对很多用户来讲，采用微服务架构，或者是 Serverless 架构还是比较遥远的事情，所以，我们需要帮助这些用户将他们的传统应用迁入到云计算平台中，这也是 OpenPitrix 很重要的一个功能。
 
 在2017年3月27日，QingCloud 发布[AppCneter](https://appcenter.qingcloud.com/)，一款旨在为传统企业应用开发商和云用户之间架设友好桥梁的平台，该平台最大的亮点在于其可以让开发者以极低的学习成本就可以将传统的应用程序移植到 QingCloud 中运行，而不会损失任何云计算的特性，如敏捷性、伸缩性、稳定性、监控等。通常，一位开发者只需花上几个小时就可以理解整个工作流程，然后，再花一到两周的时间(这具体要取决于应用的复杂性)将应用移植到云平台中。平台上线之后一直颇受用户的青睐和夸赞，甚至有一些用户希望将之部署到他们内部的多云平台。为了满足用户的需求，QingCloud 将之扩展，即在多云的环境下管理多种类型的应用程序，并且采用开源的方法来进行项目的良性发展。
 
