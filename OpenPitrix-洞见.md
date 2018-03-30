@@ -206,7 +206,7 @@ OpenPitrix 设计的最根本的思想就是解耦应用和应用运行时环境
 
 整个流程，如下图所示：
 
-![vm-based 架构](https://user-images.githubusercontent.com/5917832/36823467-41578c6e-1d38-11e8-945a-e58986d63edd.png)
+![vm-based 架构](https://user-images.githubusercontent.com/4156721/38134552-2fbb8ea4-3446-11e8-90b5-a5f5c0e2d249.png)
 
 ### 应用程序镜像
 
@@ -228,7 +228,7 @@ OpenPitrix 设计的最根本的思想就是解耦应用和应用运行时环境
 
 如下图所示，我们将 Helm 的客户端打包到 OpenPitrix 中，另外 Helm 的服务端组件 Tiller 也会作为 OpenPitrix 的组件，这样作为 OpenPitrix 的最终用户，根本就不需要学习任何关于 Helm 的内容，就可以将应用部署到 Kubernetes 中，然而，在撰写本文时，Helm 服务对于 Kubernetes 多集群的管理还尚待改善，详情见 issues [1586](https://github.com/kubernetes/helm/issues/1586)和[1918](https://github.com/kubernetes/helm/issues/1918)，因此，在问题解决之前，我们会要求用户将 Tiller 安装到每个 Kubernetes 群集中。当最终用户配置 Kubernetes 集群时，系统将自动配置并测试 OpenPitrix 和 Kubernetes 集群之间的连通性。然后，用户就可以将 Kubernetes 应用程序部署到任意集群中了。
 
-![k8s 应用架构](https://user-images.githubusercontent.com/4156721/37906296-33be634c-3134-11e8-8c41-d60efa07f8fd.png)
+![k8s 应用架构](https://user-images.githubusercontent.com/4156721/38134601-59095318-3446-11e8-9774-7177a8297f15.png)
 
 ## 总结
 
