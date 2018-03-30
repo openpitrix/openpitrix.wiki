@@ -45,7 +45,7 @@ OpenPitrix 设计的最根本的思想就是解耦应用和应用运行时环境
 
 ## 应用程序仓库子系统
 
-如上面架构概览图所示，仓库子系统分为三大组件：仓库管理 (Repo Manager)、仓库索引 (Repo Indexer)、仓库存储 (App Repo)；其中仓库管理包括仓库服务 (Repo Service) 和其后端的数据库 (Repo DB)，架构图如下所示。用户创建应用仓库时需配置的信息如：URL、凭证、是否可见等，通常是系统运维人员或开发者为平台创建仓库。仓库索引的守护进程会周期性的扫描新增的仓库、现有仓库的任何更新，并将信息更新到应用程序管理服务的数据库中。我们可以看出，仓库的存储是独立于特定的 OpenPitrix 平台的，所以，仓库存储的应用可以共享给任何基于 OpenPitrix 的应用管理平台使用。更多设计详情请参考 [OpenPitrix 仓库子系统设计](https://github.com/openpitrix/openpitrix/issues/96)。
+如上面架构概览图所示，仓库子系统分为三大组件：仓库管理 (Repo Manager)、仓库索引 (Repo Indexer)、仓库存储 (App Repo)；其中仓库管理包括仓库服务 (Repo Service) 和其后端的数据库 (Repo DB)，架构图如下所示。用户创建应用仓库时需配置的信息如：URL、凭证、是否可见等，通常是系统管理人员或开发者为平台创建仓库。仓库索引的守护进程会周期性的扫描新增的仓库、现有仓库的任何更新，并将信息更新到应用程序管理服务的数据库中。我们可以看出，仓库的存储是独立于特定的 OpenPitrix 平台的，所以，仓库存储的应用可以共享给任何基于 OpenPitrix 的应用管理平台使用。更多设计详情请参考 [OpenPitrix 仓库子系统设计](https://github.com/openpitrix/openpitrix/issues/96)。
 
 ![](https://user-images.githubusercontent.com/4156721/37906252-059bb3e8-3134-11e8-94a6-205ff5238f0f.png)
 
