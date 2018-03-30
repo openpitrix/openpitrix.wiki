@@ -1,5 +1,3 @@
-# OpenPitrix 洞见
-
 > OpenPitrix 是一款开源多云应用程序管理系统
 
 [English Edition](https://github.com/openpitrix/openpitrix/wiki/OpenPitrix-Insight)
